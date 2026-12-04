@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@200;300;400;500;600&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-sand-50: #FDFBF7;
+  --color-sand-100: #F7F3E8;
+  --color-sand-200: #EFE5D1;
+  --color-sand-300: #E6D6B9;
+  --color-sand-400: #DFC8A2;
+  --color-sand-500: #D4A373;
+  --color-sand-600: #B88252;
+  --color-sand-700: #9C623C;
+  --color-sand-800: #7F452A;
+  --color-sand-900: #632B1A;
+
+  --color-night-50: #F1F5F9;
+  --color-night-100: #E2E8F0;
+  --color-night-200: #CBD5E1;
+  --color-night-300: #94A3B8;
+  --color-night-400: #64748B;
+  --color-night-500: #475569;
+  --color-night-600: #334155;
+  --color-night-700: #1E293B;
+  --color-night-800: #0F172A;
+  --color-night-900: #020617;
+  --color-night-950: #01040F;
+
+  --color-oasis: #2A9D8F;
+  --color-oasis-dark: #1F7A6F;
+  --color-gold: #D4A373;
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Playfair Display", serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-slow-spin: spin 20s linear infinite;
+  --animate-fade-in: fadeIn 0.8s ease-out forwards;
+  --animate-slide-up: slideUp 0.8s ease-out forwards;
+  --animate-reveal: reveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) 0.5s forwards;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes reveal {
+    0% {
+      transform: translateY(100%);
+    }
+
+    100% {
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    @apply antialiased scroll-smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-sand-50 text-night-800 font-sans overflow-x-hidden;
+  }
+
+  @media (pointer: fine) {
+    .custom-cursor-scope,
+    .custom-cursor-scope * {
+      cursor: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif text-night-900;
+  }
+
+  /* Arabic Typography Fixes */
+  .font-arabic,
+  .font-arabic body,
+  .font-arabic h1,
+  .font-arabic h2,
+  .font-arabic h3,
+  .font-arabic h4,
+  .font-arabic h5,
+  .font-arabic h6,
+  .font-arabic p,
+  .font-arabic span,
+  .font-arabic a,
+  .font-arabic button {
+    font-family: 'Cairo', sans-serif !important;
+    letter-spacing: 0 !important;
+    /* Arabic letters must connect */
+    line-height: 1.6;
+    /* Arabic scripts need more height */
+  }
+
+  .font-arabic .font-serif,
+  .font-arabic .font-display {
+    font-family: 'Amiri', serif !important;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .noise-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.03;
+    background-image: url("/noise.png");
+  }
+
+  .glass {
+    @apply backdrop-blur-md bg-white/10 border border-white/20;
+  }
+}
