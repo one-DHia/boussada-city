@@ -1,46 +1,76 @@
-# Bou Saada - Cité du Bonheur 🌴
+# Bou Saada — City of Happiness
 
-Welcome to the digital gateway of **Bou Saada**, the "City of Happiness". This project is a modern, immersive tourism website designed to showcase the rich heritage, history, and beauty of this Algerian oasis.
+An immersive digital tourism portal showcasing **Bou Saada**, the Algerian oasis known as the *"City of Happiness"*. Built with React, Vite, Tailwind CSS, Framer Motion, and Lenis, the site blends local heritage, history, cinema, gastronomy, and accommodations into a smooth, interactive storytelling experience.
 
-![Bou Saada Hero](https://images.unsplash.com/photo-1549576495-2070fc345e54?q=80&w=2674&auto=format&fit=crop)
+**Live Demo:** [https://bous-sada.netlify.app/](https://bous-sada.netlify.app/)
 
-## ✨ Features
+## Features
 
-- **Immersive Design**: A premium, "gold & sand" aesthetic reflecting the desert atmosphere.
-- **Interactive 3D Map**: A custom-built isometric map with animated markers and tilt effects (built with Framer Motion).
-- **Smooth Animations**: Powered by `framer-motion` and `lenis` for a luxurious scrolling experience.
-- **Bilingual Support**: Fully localized in French, English, and Arabic.
-- **Responsive Experience**: Optimized layouts for both Desktop (Map-first) and Mobile (Card-first).
+- **Editorial Desert Aesthetic**: Warm gold-and-sand design system with custom cursor, preloader, parallax imagery, and split-text reveal animations.
+- **Interactive Isometric Map**: Custom interactive map (`InteractiveMap.jsx`) highlighting landmarks such as Moulin Ferrero, the Étienne Dinet Museum, and the Old Medina.
+- **Smooth Scrolling & Motion**: Powered by `lenis` and `framer-motion` with automatic support for `prefers-reduced-motion`.
+- **Trilingual Support**: Full localization in **French, English, and Arabic** via `LanguageContext` and `src/i18n/translations.js`.
+- **Adaptive Layouts**: Dedicated desktop (`AppDesktop.jsx`) and mobile (`AppMobile.jsx`) experiences tailored to screen size.
+- **Curated Local Sections**: Dedicated modules for History, Heritage, Attractions, Cinema, Gastronomy (Zviti, Chakhchoukha, Mahjouba, etc.), Where to Sleep, Practical Guide, and Testimonials.
 
-## 🛠 Tech Stack
+## Tech Stack
 
-- **Framework**: [React](https://react.dev/) + [Vite](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) + Custom Design System
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Deployment**: Ready for Vercel / Netlify
+- **Framework**: React 19 + Vite 7
+- **Styling**: Tailwind CSS 4, `clsx`, `tailwind-merge`
+- **Animation & Scrolling**: Framer Motion 12, Lenis
+- **Icons**: Lucide React
+- **Linting**: ESLint 9
 
-## 🚀 Getting Started
+## Project Structure
 
-1.  **Clone the repository**
-    ```bash
-    git clone https://github.com/nbdhia/bou-saada-tourism.git
-    cd bou-saada-tourism
-    ```
+```text
+boussada-city/
+├── index.html
+├── public/                      # Optimized WebP photography & favicon
+└── src/
+    ├── App.jsx                  # MotionConfig, LanguageProvider & viewport switch
+    ├── AppDesktop.jsx           # Desktop layout
+    ├── AppMobile.jsx            # Mobile layout
+    ├── context/LanguageContext.jsx
+    ├── i18n/translations.js     # FR / EN / AR translations
+    └── components/
+        ├── Hero.jsx
+        ├── InteractiveMap.jsx
+        ├── History.jsx
+        ├── Heritage.jsx
+        ├── Attractions.jsx
+        ├── Cinema.jsx
+        ├── Gastronomy.jsx
+        ├── WhereToSleep.jsx
+        ├── PracticalGuide.jsx
+        ├── Testimonials.jsx
+        └── ui/                  # MagneticButton, ParallaxImage, RevealText, SplitText, VelocityScroll
+```
 
-2.  **Install dependencies**
-    ```bash
-    npm install
-    ```
+## Getting Started
 
-3.  **Run the development server**
-    ```bash
-    npm run dev
-    ```
+### Prerequisites
 
-## 👨‍💻 Author
+- Node.js 18+ and npm
 
-Developed with ❤️ by **NB.DHIA**
+### Installation & Development
 
----
-*Created as a tribute to the beauty of the Algerian Sahara.*
+```bash
+git clone https://github.com/one-DHia/boussada-city.git
+cd boussada-city
+npm install
+npm run dev
+```
+
+### Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build the production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint across the project |
+
+## Author
+
+Developed by **NB.DHIA** ([one-DHia](https://github.com/one-DHia)) as a tribute to the heritage and beauty of the Algerian Sahara.
